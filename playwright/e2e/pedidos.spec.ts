@@ -18,8 +18,10 @@ test('deve consultar um pedido com sucesso', async ({ page }) => {
 
   // Validação dos resultados
 
-  await expect(page.getByTestId('order-result-id')).toBeVisible();
-  await expect(page.getByText('APROVADO')).toBeVisible();
+  await expect(page.getByText('VLO-ILCN2M')).toBeVisible();
+  await expect(page.getByText('APROVADO')).toBeVisible()
+
+  // usando snapshot
 
   await expect(page.getByTestId('order-result-VLO-ILCN2M')).toMatchAriaSnapshot(`
     - img
@@ -28,6 +30,7 @@ test('deve consultar um pedido com sucesso', async ({ page }) => {
     - img
     - text: APROVADO
     `);
+
 
   // const resultId = page.getByTestId('order-result-id');
   // const resultStatus = page.getByTestId('order-result-status');
